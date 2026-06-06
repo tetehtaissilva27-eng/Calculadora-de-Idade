@@ -1,0 +1,213 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --bg:        #f5f0e8;
+  --surface:   #fffdf8;
+  --border:    #d8cfc0;
+  --accent:    #c0392b;
+  --accent-dk: #962d22;
+  --text:      #1a1208;
+  --muted:     #7a6e5f;
+  --error:     #c0392b;
+  --success-bg:#fdf6ec;
+  --shadow:    0 8px 40px rgba(0,0,0,.10);
+  --radius:    14px;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 20% 20%, #e8dcc8 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, #dfd4c0 0%, transparent 50%);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  padding: 2rem 1rem;
+}
+
+/* ===== Card ===== */
+.card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: slideUp .45s cubic-bezier(.22,.68,0,1.2) both;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(28px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0)   scale(1);   }
+}
+
+/* ===== Header ===== */
+.card__header {
+  background: var(--accent);
+  padding: 2rem 2rem 1.6rem;
+  text-align: center;
+  color: #fff;
+}
+
+.card__icon {
+  font-size: 2.4rem;
+  display: block;
+  margin-bottom: .5rem;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.25));
+}
+
+.card__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.75rem;
+  letter-spacing: -.01em;
+  margin-bottom: .3rem;
+}
+
+.card__subtitle {
+  font-size: .9rem;
+  opacity: .85;
+}
+
+/* ===== Body ===== */
+.card__body {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ===== Fields ===== */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+
+.field__label {
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.field__hint {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.field__input {
+  padding: .75rem 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.field__input::placeholder { color: #b0a898; }
+
+.field__input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(192,57,43,.12);
+}
+
+.field__input.is-error {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(192,57,43,.12);
+  animation: shake .35s ease;
+}
+
+@keyframes shake {
+  0%,100% { transform: translateX(0);  }
+  25%      { transform: translateX(-6px); }
+  75%      { transform: translateX(6px);  }
+}
+
+.field__error {
+  font-size: .82rem;
+  color: var(--error);
+  min-height: 1.1em;
+  font-weight: 500;
+}
+
+/* ===== Button ===== */
+.btn {
+  margin-top: .25rem;
+  padding: .85rem 1rem;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .2s, transform .1s, box-shadow .2s;
+  box-shadow: 0 4px 14px rgba(192,57,43,.35);
+}
+
+.btn:hover  { background: var(--accent-dk); box-shadow: 0 6px 18px rgba(192,57,43,.4); }
+.btn:active { transform: scale(.97); }
+
+/* ===== Resultado ===== */
+.resultado {
+  margin: 0 2rem 2rem;
+  border-radius: 10px;
+  background: var(--success-bg);
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+  animation: fadeIn .4s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+.resultado__inner {
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+}
+
+.resultado__nome {
+  font-size: .95rem;
+  color: var(--muted);
+  margin-bottom: .4rem;
+  font-weight: 500;
+}
+
+.resultado__idade {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .5rem;
+}
+
+.resultado__idade span:first-child {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.resultado__label {
+  font-size: .9rem;
+  color: var(--muted);
+}

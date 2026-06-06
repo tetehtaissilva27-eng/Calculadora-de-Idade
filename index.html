@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculadora de Idade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="card">
+    <div class="card__header">
+      <span class="card__icon">🎂</span>
+      <h1 class="card__title">Calculadora de Idade</h1>
+      <p class="card__subtitle">Ano de referência: <strong>2022</strong></p>
+    </div>
+
+    <div class="card__body">
+      <div class="field">
+        <label for="nome" class="field__label">Nome completo</label>
+        <input
+          type="text"
+          id="nome"
+          class="field__input"
+          placeholder="Ex: Maria das Graças"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="field">
+        <label for="ano" class="field__label">Ano de nascimento <span class="field__hint">(1922 – 2021)</span></label>
+        <input
+          type="number"
+          id="ano"
+          class="field__input"
+          placeholder="Ex: 1990"
+          min="1922"
+          max="2021"
+          autocomplete="off"
+        />
+        <span class="field__error" id="erro-ano"></span>
+      </div>
+
+      <button class="btn" id="btn-calcular">Calcular Idade</button>
+    </div>
+
+    <div class="resultado" id="resultado" hidden>
+      <div class="resultado__inner">
+        <p class="resultado__nome" id="res-nome"></p>
+        <p class="resultado__idade">
+          <span id="res-idade"></span>
+          <span class="resultado__label">anos em 2022</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
